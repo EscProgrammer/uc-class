@@ -1,0 +1,25 @@
+---
+import Card from '@/components/ui/Card.astro';
+
+interface StatItem {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  items: StatItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  {
+    items.map((item) => (
+      <Card class="border-white/10 bg-white/5 text-white sm:p-6">
+        <p class="text-3xl font-bold text-brand-200">{item.value}</p>
+        <p class="mt-2 text-sm leading-6 text-slate-300">{item.label}</p>
+      </Card>
+    ))
+  }
+</div>

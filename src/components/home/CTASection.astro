@@ -1,0 +1,23 @@
+---
+import Container from '@/components/shared/Container.astro';
+import Button from '@/components/ui/Button.astro';
+---
+
+<section class="section-shell bg-mist pt-0">
+  <Container>
+    <div class="surface-card overflow-hidden bg-slate-950 bg-hero-glow p-8 text-white sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
+      <div class="max-w-2xl">
+        <span class="eyebrow border-white/10 bg-white/5 text-brand-200">Siguiente paso</span>
+        <h2 class="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">Recorre el portafolio como una evidencia integrada de aprendizaje.</h2>
+        <p class="mt-4 text-base leading-7 text-slate-300">
+          El sitio está preparado para ampliar contenidos, agregar nuevas publicaciones y evolucionar como evidencia de formación continua.
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-4 lg:mt-0">
+        <Button href="/recursos" variant="secondary">Consultar recursos</Button>
+        <Button href="/contacto" variant="ghost">Ir a contacto</Button>
+      </div>
+    </div>
+  </Container>
+</section>

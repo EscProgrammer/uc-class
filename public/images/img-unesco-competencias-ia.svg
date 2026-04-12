@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00418A"/>
+      <stop offset="100%" stop-color="#006CB7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#bg2)"/>
+
+  <!-- Elementos decorativos -->
+  <rect x="0" y="0" width="8" height="520" fill="#00C5FF"/>
+  <circle cx="700" cy="420" r="200" fill="rgba(255,255,255,0.03)"/>
+  <circle cx="700" cy="420" r="130" fill="rgba(255,255,255,0.04)"/>
+
+  <!-- Logo -->
+  <rect x="40" y="36" width="120" height="36" rx="4" fill="rgba(255,255,255,0.12)"/>
+  <text x="100" y="60" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="white" text-anchor="middle" letter-spacing="2">UNESCO</text>
+
+  <line x1="40" y1="92" x2="760" y2="92" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+
+  <!-- Cuatro cuadrantes de competencias -->
+  <g transform="translate(490, 130)">
+    <!-- Cuadrante 1 -->
+    <rect x="0" y="0" width="115" height="100" rx="12" fill="rgba(0,197,255,0.15)" stroke="rgba(0,197,255,0.4)" stroke-width="1"/>
+    <text x="57" y="40" font-family="Arial, sans-serif" font-size="10" fill="#00C5FF" text-anchor="middle" font-weight="600">MENTALIDAD</text>
+    <text x="57" y="56" font-family="Arial, sans-serif" font-size="10" fill="#00C5FF" text-anchor="middle" font-weight="600">CENTRADA</text>
+    <text x="57" y="72" font-family="Arial, sans-serif" font-size="10" fill="#00C5FF" text-anchor="middle" font-weight="600">EN EL HUMANO</text>
+
+    <!-- Cuadrante 2 -->
+    <rect x="125" y="0" width="115" height="100" rx="12" fill="rgba(244,160,12,0.15)" stroke="rgba(244,160,12,0.4)" stroke-width="1"/>
+    <text x="182" y="40" font-family="Arial, sans-serif" font-size="10" fill="#F4A00C" text-anchor="middle" font-weight="600">ÉTICA</text>
+    <text x="182" y="56" font-family="Arial, sans-serif" font-size="10" fill="#F4A00C" text-anchor="middle" font-weight="600">DE LA</text>
+    <text x="182" y="72" font-family="Arial, sans-serif" font-size="10" fill="#F4A00C" text-anchor="middle" font-weight="600">INTELIGENCIA A.</text>
+
+    <!-- Cuadrante 3 -->
+    <rect x="0" y="112" width="115" height="100" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+    <text x="57" y="152" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.8)" text-anchor="middle" font-weight="600">FUNDAMENTOS</text>
+    <text x="57" y="168" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.8)" text-anchor="middle" font-weight="600">DE LA IA</text>
+
+    <!-- Cuadrante 4 -->
+    <rect x="125" y="112" width="115" height="100" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+    <text x="182" y="152" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.8)" text-anchor="middle" font-weight="600">TÉCNICAS Y</text>
+    <text x="182" y="168" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.8)" text-anchor="middle" font-weight="600">APLICACIONES</text>
+  </g>
+
+  <!-- Niveles -->
+  <g transform="translate(490, 370)">
+    <rect x="0" y="0" width="75" height="30" rx="6" fill="rgba(0,197,255,0.2)"/>
+    <text x="37" y="20" font-family="Arial, sans-serif" font-size="10" fill="#00C5FF" text-anchor="middle" font-weight="600">COMPRENDER</text>
+    <rect x="85" y="0" width="75" height="30" rx="6" fill="rgba(244,160,12,0.2)"/>
+    <text x="122" y="20" font-family="Arial, sans-serif" font-size="10" fill="#F4A00C" text-anchor="middle" font-weight="600">APLICAR</text>
+    <rect x="170" y="0" width="75" height="30" rx="6" fill="rgba(255,255,255,0.1)"/>
+    <text x="207" y="20" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="middle" font-weight="600">CREAR</text>
+  </g>
+
+  <!-- Texto principal -->
+  <text x="40" y="140" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.55)" letter-spacing="3">MARCO DE COMPETENCIAS</text>
+
+  <text x="40" y="190" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="white">AI Competency</text>
+  <text x="40" y="234" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="white">Framework</text>
+  <text x="40" y="278" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#00C5FF">for Students</text>
+
+  <text x="40" y="322" font-family="Arial, sans-serif" font-size="14" fill="rgba(255,255,255,0.65)">12 competencias · 4 dimensiones · 3 niveles</text>
+  <text x="40" y="344" font-family="Arial, sans-serif" font-size="14" fill="rgba(255,255,255,0.65)">de progresión para la formación en IA</text>
+
+  <line x1="40" y1="424" x2="380" y2="424" stroke="#00C5FF" stroke-width="2" opacity="0.5"/>
+  <text x="40" y="454" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.55)">UNESCO · 2024</text>
+  <text x="40" y="474" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.35)">© UNESCO — Uso educativo sin fines comerciales</text>
+</svg>

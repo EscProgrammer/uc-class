@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#08111f" />
+  <circle cx="998" cy="548" r="150" fill="#289BFF" fill-opacity="0.18" />
+  <rect x="88" y="88" width="1024" height="544" rx="34" fill="#0f172a" stroke="#1e293b" />
+  <text x="144" y="168" fill="#8FD0FF" font-family="Arial, sans-serif" font-size="20" font-weight="700">Inteligencia artificial</text>
+  <text x="144" y="246" fill="white" font-family="Arial, sans-serif" font-size="54" font-weight="700">Productividad con criterio</text>
+  <text x="144" y="314" fill="white" font-family="Arial, sans-serif" font-size="54" font-weight="700">en educación superior</text>
+  <rect x="144" y="398" width="286" height="126" rx="28" fill="#11243d" stroke="#0ea5e9" />
+  <text x="180" y="450" fill="#8FD0FF" font-family="Arial, sans-serif" font-size="18" font-weight="700">IA</text>
+  <text x="180" y="490" fill="white" font-family="Arial, sans-serif" font-size="28" font-weight="700">Organizar y sintetizar</text>
+  <rect x="474" y="398" width="286" height="126" rx="28" fill="#1f2937" stroke="#f59e0b" />
+  <text x="510" y="450" fill="#FCD34D" font-family="Arial, sans-serif" font-size="18" font-weight="700">Límites</text>
+  <text x="510" y="490" fill="white" font-family="Arial, sans-serif" font-size="28" font-weight="700">Verificar y citar</text>
+</svg>

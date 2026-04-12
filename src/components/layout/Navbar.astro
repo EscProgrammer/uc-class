@@ -1,0 +1,36 @@
+---
+import type { NavItem } from '@/data/navigation';
+
+interface Props {
+  items: NavItem[];
+  currentPath: string;
+}
+
+const { items, currentPath } = Astro.props;
+
+const isActive = (href: string) => {
+  if (href === '/') {
+    return currentPath === '/';
+  }
+
+  return currentPath.startsWith(href);
+};
+---
+
+<nav aria-label="Navegación principal" class="hidden items-center gap-1 lg:flex">
+  {
+    items.map((item) => (
+      <a
+        class={`rounded-full px-4 py-2 text-sm font-medium transition ${
+          isActive(item.href)
+            ? 'bg-white text-slate-950 shadow-sm'
+            : 'text-slate-200 hover:bg-white/10 hover:text-white'
+        }`}
+        href={item.href}
+        aria-current={isActive(item.href) ? 'page' : undefined}
+      >
+        {item.label}
+      </a>
+    ))
+  }
+</nav>

@@ -1,0 +1,44 @@
+---
+import type { NavItem } from '@/data/navigation';
+
+interface Props {
+  items: NavItem[];
+  currentPath: string;
+}
+
+const { items, currentPath } = Astro.props;
+
+const isActive = (href: string) => {
+  if (href === '/') {
+    return currentPath === '/';
+  }
+
+  return currentPath.startsWith(href);
+};
+---
+
+<details class="group lg:hidden">
+  <summary class="flex cursor-pointer list-none items-center justify-center rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white marker:hidden hover:bg-white/10">
+    Menú
+  </summary>
+
+  <div class="absolute inset-x-4 top-full mt-3 rounded-3xl border border-white/10 bg-slate-950/95 p-4 shadow-panel backdrop-blur">
+    <nav aria-label="Menú móvil" class="grid gap-2">
+      {
+        items.map((item) => (
+          <a
+            class={`rounded-2xl px-4 py-3 text-sm font-medium transition ${
+              isActive(item.href)
+                ? 'bg-white text-slate-950'
+                : 'text-slate-100 hover:bg-white/10'
+            }`}
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</details>

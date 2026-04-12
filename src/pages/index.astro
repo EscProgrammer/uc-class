@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import CTASection from '@/components/home/CTASection.astro';
+import FeaturedSections from '@/components/home/FeaturedSections.astro';
+import Hero from '@/components/home/Hero.astro';
+import LatestPosts from '@/components/shared/LatestPosts.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout
+  title="Inicio"
+  description="Portafolio digital académico sobre autoeficacia cognitiva y emocional, investigación universitaria, contenidos multiformato e inteligencia artificial aplicada."
+>
+  <Hero />
+  <FeaturedSections />
+  <LatestPosts posts={posts} />
+  <CTASection />
+</BaseLayout>

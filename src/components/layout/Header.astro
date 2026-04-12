@@ -1,0 +1,83 @@
+---
+import Navbar from '@/components/layout/Navbar.astro';
+import MobileMenu from '@/components/layout/MobileMenu.astro';
+import Container from '@/components/shared/Container.astro';
+import { mainNavigation } from '@/data/navigation';
+import { siteConfig } from '@/data/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/90 backdrop-blur dark:border-white/10">
+  <Container class="relative flex items-center justify-between gap-4 py-3 sm:py-4">
+    <a class="flex items-center gap-3 text-white" href="/">
+      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-brand-300/35 bg-brand-400/10 text-sm font-bold text-brand-200">
+        UC
+      </span>
+      <span class="hidden sm:block">
+        <strong class="block font-display text-sm uppercase tracking-[0.24em] text-brand-200">{siteConfig.shortName}</strong>
+        <span class="block text-xs text-slate-400">Autoeficacia y aprendizaje digital</span>
+      </span>
+    </a>
+
+    <div class="flex items-center gap-2">
+      <Navbar items={mainNavigation} currentPath={currentPath} />
+
+      <!-- Botón de tema claro/oscuro -->
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Cambiar tema"
+        class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition hover:bg-white/10 hover:text-white"
+      >
+        <!-- Icono sol (visible en tema oscuro) -->
+        <svg id="icon-sun" class="hidden h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+        </svg>
+        <!-- Icono luna (visible en tema claro) -->
+        <svg id="icon-moon" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+        </svg>
+      </button>
+
+      <MobileMenu items={mainNavigation} currentPath={currentPath} />
+    </div>
+  </Container>
+</header>
+
+<script>
+  function initThemeToggle() {
+    const btn = document.getElementById('theme-toggle');
+    const sunIcon = document.getElementById('icon-sun');
+    const moonIcon = document.getElementById('icon-moon');
+    const html = document.documentElement;
+
+    function applyTheme(isDark: boolean) {
+      if (isDark) {
+        html.classList.add('dark');
+        sunIcon?.classList.remove('hidden');
+        moonIcon?.classList.add('hidden');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        html.classList.remove('dark');
+        sunIcon?.classList.add('hidden');
+        moonIcon?.classList.remove('hidden');
+        localStorage.setItem('theme', 'light');
+      }
+    }
+
+    // Inicializar icono según tema actual
+    applyTheme(html.classList.contains('dark'));
+
+    btn?.addEventListener('click', () => {
+      applyTheme(!html.classList.contains('dark'));
+    });
+  }
+
+  initThemeToggle();
+  document.addEventListener('astro:after-swap', initThemeToggle);
+</script>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0A3161"/>
+      <stop offset="100%" stop-color="#1B4F9E"/>
+    </linearGradient>
+    <linearGradient id="stripe3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B22234"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#B22234"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#bg3)"/>
+
+  <!-- Franjas decorativas superiores (inspiradas en la bandera de EE.UU.) -->
+  <rect x="0" y="0" width="800" height="5" fill="#B22234"/>
+  <rect x="0" y="5" width="800" height="5" fill="#ffffff" opacity="0.9"/>
+  <rect x="0" y="10" width="800" height="5" fill="#B22234"/>
+  <rect x="0" y="15" width="800" height="3" fill="#ffffff" opacity="0.9"/>
+  <rect x="0" y="18" width="800" height="4" fill="#B22234"/>
+
+  <!-- Barra izquierda -->
+  <rect x="0" y="22" width="8" height="498" fill="#B22234"/>
+
+  <!-- Sello / insignia decorativa -->
+  <circle cx="660" cy="200" r="120" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+  <circle cx="660" cy="200" r="80" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <text x="660" y="186" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.4)" text-anchor="middle" letter-spacing="2">U.S. DEPARTMENT</text>
+  <text x="660" y="204" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.4)" text-anchor="middle" letter-spacing="2">OF EDUCATION</text>
+  <circle cx="660" cy="200" r="50" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Texto principal -->
+  <text x="40" y="82" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.55)" letter-spacing="3">INFORME OFICIAL · 2023</text>
+
+  <text x="40" y="136" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="white">Artificial Intelligence</text>
+  <text x="40" y="178" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="white">and the Future of</text>
+  <text x="40" y="220" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#B22234">Teaching</text>
+  <text x="40" y="262" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="white">and Learning</text>
+
+  <!-- Subtítulo -->
+  <text x="40" y="304" font-family="Arial, sans-serif" font-size="15" fill="rgba(255,255,255,0.7)">Insights and Recommendations</text>
+
+  <!-- Separador -->
+  <line x1="40" y1="336" x2="460" y2="336" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+
+  <!-- Seis temas clave -->
+  <text x="40" y="362" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.5)" letter-spacing="2">TEMAS CENTRALES DEL INFORME</text>
+
+  <g transform="translate(40, 378)">
+    <rect x="0" y="0" width="130" height="28" rx="6" fill="rgba(178,34,52,0.25)" stroke="rgba(178,34,52,0.5)" stroke-width="1"/>
+    <text x="65" y="19" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.75)" text-anchor="middle">Uso humano-céntrico</text>
+
+    <rect x="140" y="0" width="110" height="28" rx="6" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <text x="195" y="19" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.65)" text-anchor="middle">Rol del docente</text>
+
+    <rect x="260" y="0" width="90" height="28" rx="6" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <text x="305" y="19" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.65)" text-anchor="middle">Equidad</text>
+  </g>
+
+  <line x1="40" y1="442" x2="420" y2="442" stroke="#B22234" stroke-width="2" opacity="0.6"/>
+  <text x="40" y="468" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.5)">U.S. Department of Education · Office of Educational Technology</text>
+  <text x="40" y="488" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.3)">Dominio público — Gobierno de los Estados Unidos</text>
+</svg>

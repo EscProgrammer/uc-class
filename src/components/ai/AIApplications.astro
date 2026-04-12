@@ -1,0 +1,103 @@
+---
+import Container from '@/components/shared/Container.astro';
+import Card from '@/components/ui/Card.astro';
+import SectionTitle from '@/components/ui/SectionTitle.astro';
+import { aiLimits, aiUseCases } from '@/data/ai';
+---
+
+<section class="section-shell bg-mist">
+  <Container>
+    <SectionTitle
+      eyebrow="IA académica"
+      title="Aplicaciones concretas para aprender, investigar y producir mejor"
+      description="La inteligencia artificial se plantea como un apoyo estratégico que amplía posibilidades, siempre bajo validación humana y responsabilidad académica."
+    />
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+      <div class="grid gap-6 md:grid-cols-2">
+        {
+          aiUseCases.map((useCase) => (
+            <Card class="h-full">
+              <h3 class="text-xl font-semibold text-slate-950">{useCase.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">{useCase.description}</p>
+            </Card>
+          ))
+        }
+      </div>
+
+      <Card class="h-fit bg-slate-950 text-white">
+        <h3 class="text-2xl font-semibold">Ventajas y límites</h3>
+        <ul class="mt-6 space-y-4 text-sm leading-7 text-slate-300">
+          {aiLimits.map((limit) => <li class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">{limit}</li>)}
+        </ul>
+      </Card>
+    </div>
+  </Container>
+</section>
+
+<!-- Referencias visuales: publicaciones sobre IA en educación -->
+<section class="section-shell bg-white pt-0">
+  <Container>
+    <SectionTitle
+      eyebrow="Fuentes de referencia"
+      title="Marcos internacionales que orientan el uso de IA en educación"
+      description="Estas publicaciones de organismos internacionales fundamentan las decisiones de este portafolio sobre cómo y cuándo usar inteligencia artificial."
+    />
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Imagen 1 -->
+      <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" rel="noreferrer" class="group block overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-panel transition hover:-translate-y-1 hover:shadow-xl">
+        <div class="overflow-hidden">
+          <img
+            src="/images/img-unesco-ia-educacion.svg"
+            alt="Portada UNESCO 2023: Guidance for Generative AI in Education and Research"
+            class="h-52 w-full object-cover transition group-hover:scale-105"
+            loading="lazy"
+          />
+        </div>
+        <div class="p-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">UNESCO · 2023</p>
+          <h4 class="mt-2 text-base font-semibold text-slate-900">Guidance for Generative AI in Education and Research</h4>
+          <p class="mt-2 text-xs leading-6 text-slate-500">Marco de orientación para integrar la IA generativa con criterios de equidad, privacidad e integridad académica.</p>
+          <span class="mt-3 inline-flex text-xs font-semibold text-brand-700">Ver publicación</span>
+        </div>
+      </a>
+
+      <!-- Imagen 2 -->
+      <a href="https://www.unesco.org/en/articles/ai-competency-framework-students" target="_blank" rel="noreferrer" class="group block overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-panel transition hover:-translate-y-1 hover:shadow-xl">
+        <div class="overflow-hidden">
+          <img
+            src="/images/img-unesco-competencias-ia.svg"
+            alt="Portada UNESCO 2024: AI Competency Framework for Students"
+            class="h-52 w-full object-cover transition group-hover:scale-105"
+            loading="lazy"
+          />
+        </div>
+        <div class="p-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">UNESCO · 2024</p>
+          <h4 class="mt-2 text-base font-semibold text-slate-900">AI Competency Framework for Students</h4>
+          <p class="mt-2 text-xs leading-6 text-slate-500">12 competencias en 4 dimensiones y 3 niveles de progresión para una formación crítica y ética en IA.</p>
+          <span class="mt-3 inline-flex text-xs font-semibold text-brand-700">Ver publicación</span>
+        </div>
+      </a>
+
+      <!-- Imagen 3 -->
+      <a href="https://www.ed.gov/sites/ed/files/documents/ai-report/ai-report.pdf" target="_blank" rel="noreferrer" class="group block overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-panel transition hover:-translate-y-1 hover:shadow-xl">
+        <div class="overflow-hidden">
+          <img
+            src="/images/img-deptoedu-ia-docencia.svg"
+            alt="Portada informe U.S. Department of Education 2023: AI and the Future of Teaching and Learning"
+            class="h-52 w-full object-cover transition group-hover:scale-105"
+            loading="lazy"
+          />
+        </div>
+        <div class="p-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">U.S. Dept. of Education · 2023</p>
+          <h4 class="mt-2 text-base font-semibold text-slate-900">AI and the Future of Teaching and Learning</h4>
+          <p class="mt-2 text-xs leading-6 text-slate-500">Recomendaciones centradas en el docente, la equidad y el uso humano-céntrico de la inteligencia artificial.</p>
+          <span class="mt-3 inline-flex text-xs font-semibold text-brand-700">Ver publicación</span>
+        </div>
+      </a>
+    </div>
+  </Container>
+</section>

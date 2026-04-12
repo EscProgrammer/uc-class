@@ -1,0 +1,20 @@
+---
+import Container from '@/components/shared/Container.astro';
+import Timeline from '@/components/shared/Timeline.astro';
+import SectionTitle from '@/components/ui/SectionTitle.astro';
+import { learningActivities } from '@/data/project';
+---
+
+<section class="section-shell bg-white">
+  <Container>
+    <SectionTitle
+      eyebrow="Plan de aprendizaje"
+      title="Actividades que organizan el progreso del portafolio"
+      description="La planeación no solo distribuye tareas: también ayuda a sostener la motivación, monitorear avances y construir confianza sobre resultados verificables."
+    />
+
+    <div class="mt-10 max-w-4xl">
+      <Timeline items={learningActivities} />
+    </div>
+  </Container>
+</section>

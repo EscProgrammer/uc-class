@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Container from '@/components/shared/Container.astro';
+import PostCard from '@/components/shared/PostCard.astro';
+import Button from '@/components/ui/Button.astro';
+import SectionTitle from '@/components/ui/SectionTitle.astro';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  title?: string;
+  description?: string;
+  eyebrow?: string;
+}
+
+const {
+  posts,
+  title = 'Entradas recientes del blog',
+  description = 'Publicaciones iniciales para ampliar la reflexión sobre autoeficacia, investigación e inteligencia artificial en educación.',
+  eyebrow = 'Blog',
+} = Astro.props;
+---
+
+<section class="section-shell bg-white">
+  <Container>
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <SectionTitle eyebrow={eyebrow} title={title} description={description} class="sm:max-w-2xl" />
+      <Button href="/blog" variant="secondary">Ver todas las entradas</Button>
+    </div>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-3">
+      {
+        posts.map((post) => (
+          <PostCard
+            title={post.data.title}
+            description={post.data.description}
+            href={`/blog/${post.slug}`}
+            category={post.data.category}
+            date={post.data.date}
+            tags={post.data.tags}
+            image={post.data.featuredImage}
+            imageAlt={post.data.featuredImageAlt}
+          />
+        ))
+      }
+    </div>
+  </Container>
+</section>

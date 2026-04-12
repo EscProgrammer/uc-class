@@ -1,0 +1,106 @@
+---
+import Container from '@/components/shared/Container.astro';
+import PageHero from '@/components/shared/PageHero.astro';
+import Button from '@/components/ui/Button.astro';
+import Card from '@/components/ui/Card.astro';
+import SectionTitle from '@/components/ui/SectionTitle.astro';
+import { contactCards, siteConfig } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contacto"
+  description="Formulario de contacto académico e información para futuras colaboraciones, consultas o comentarios sobre el portafolio."
+>
+  <PageHero
+    eyebrow="Contacto"
+    title="Un canal abierto para conversaciones académicas y colaboraciones futuras"
+    description="Puedes escribirme para consultas académicas, comentarios sobre el portafolio o propuestas de colaboración."
+    tags={[
+      { label: 'Colaboraciones académicas' },
+      { label: 'Consultas' },
+      { label: 'Auditoría y contabilidad' },
+    ]}
+  />
+
+  <section class="section-shell bg-mist">
+    <Container>
+      <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <SectionTitle
+            eyebrow="Información"
+            title="Datos de contacto"
+          />
+
+          <div class="mt-8 grid gap-4">
+            {contactCards.map((card) => (
+              <Card>
+                <h2 class="text-lg font-semibold text-slate-950">{card.title}</h2>
+                {card.href !== '#' ? (
+                  <a class="mt-3 inline-flex text-sm leading-7 text-brand-700" href={card.href}>{card.value}</a>
+                ) : (
+                  <p class="mt-3 text-sm leading-7 text-slate-600">{card.value}</p>
+                )}
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        <Card>
+          <SectionTitle
+            eyebrow="Formulario"
+            title="Escríbeme"
+            description="Respondo consultas académicas, sobre el portafolio y propuestas de colaboración."
+          />
+
+          <form class="mt-8 grid gap-5" name="contacto-academico" method="post">
+            <label class="grid gap-2 text-sm font-medium text-slate-700">
+              Nombre
+              <input class="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-950" type="text" name="nombre" placeholder="Tu nombre" />
+            </label>
+            <label class="grid gap-2 text-sm font-medium text-slate-700">
+              Correo electrónico
+              <input class="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-950" type="email" name="email" placeholder="tucorreo@ejemplo.com" />
+            </label>
+            <label class="grid gap-2 text-sm font-medium text-slate-700">
+              Asunto
+              <input class="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-950" type="text" name="asunto" placeholder="Consulta académica" />
+            </label>
+            <label class="grid gap-2 text-sm font-medium text-slate-700">
+              Mensaje
+              <textarea class="min-h-36 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-950" name="mensaje" placeholder="Escribe aquí tu mensaje"></textarea>
+            </label>
+
+            <div class="flex justify-end">
+              <Button type="submit">Enviar mensaje</Button>
+            </div>
+          </form>
+        </Card>
+      </div>
+    </Container>
+  </section>
+
+  <section class="section-shell bg-white pt-0">
+    <Container>
+      <Card>
+        <SectionTitle
+          eyebrow="Descargo"
+          title="Uso académico de contenidos e imágenes"
+          description="Este espacio aclara el propósito formativo del sitio y el criterio general de selección de materiales visuales y bibliográficos."
+        />
+
+        <div class="mt-8 grid gap-4 text-sm leading-7 text-slate-600">
+          <p>
+            El contenido del presente blog se apoya en imágenes de licencia aparente Creative Commons, de acceso público o provenientes de portadas institucionales de informes y publicaciones académicas consultadas con fines de referencia, estudio y divulgación educativa.
+          </p>
+          <p>
+            Asimismo, los textos y desarrollos conceptuales se basan en artículos científicos, informes técnicos y trabajos de investigación especializados, con el propósito de construir un recurso académico orientado al análisis, la síntesis y el cumplimiento de una asignatura universitaria.
+          </p>
+          <p>
+            Si alguna persona o institución considera que algún material incluido en este sitio puede afectarle o perjudicarle de algún modo, se solicita amablemente establecer contacto a través del correo <a class="font-semibold text-brand-700" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> para revisar el caso y proceder, de ser necesario, con el retiro o ajuste correspondiente.
+          </p>
+        </div>
+      </Card>
+    </Container>
+  </section>
+</BaseLayout>

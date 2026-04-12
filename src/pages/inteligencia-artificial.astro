@@ -1,0 +1,423 @@
+---
+import AIApplications from '@/components/ai/AIApplications.astro';
+import AIToolkit from '@/components/ai/AIToolkit.astro';
+import Container from '@/components/shared/Container.astro';
+import PageHero from '@/components/shared/PageHero.astro';
+import Card from '@/components/ui/Card.astro';
+import SectionTitle from '@/components/ui/SectionTitle.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Inteligencia artificial"
+  description="Aplicaciones de inteligencia artificial en educación, investigación y productividad académica, con una reflexión crítica sobre sus ventajas y límites."
+>
+  <PageHero
+    eyebrow="Uso de inteligencia artificial"
+    title="IA aplicada al entorno académico con criterio, transparencia y propósito formativo"
+    description="La IA puede ampliar la capacidad de investigar, organizar ideas y producir contenidos, siempre que su uso esté acompañado por verificación, ética y pensamiento crítico."
+    tags={[
+      { label: 'Educación' },
+      { label: 'Investigación' },
+      { label: 'Productividad académica' },
+    ]}
+  >
+    <!-- Botón silenciar — debajo del título, dentro del hero -->
+    <div id="audio-bar" class="mt-7 hidden">
+      <button
+        id="mute-btn"
+        type="button"
+        aria-label="Silenciar música de fondo"
+        class="mute-pill group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/8 px-5 py-2.5 text-sm font-semibold text-slate-200 backdrop-blur transition-all duration-300 hover:border-brand-300/60 hover:bg-brand-400/10 hover:text-brand-200"
+      >
+        <!-- Ícono altavoz activo -->
+        <span id="icon-sound" class="flex h-5 w-5 shrink-0 items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4">
+            <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 0 0 1.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06ZM18.584 5.106a.75.75 0 0 1 1.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 0 1-1.06-1.06 8.25 8.25 0 0 0 0-11.668.75.75 0 0 1 0-1.06Z" />
+            <path d="M15.932 7.757a.75.75 0 0 1 1.061 0 6 6 0 0 1 0 8.486.75.75 0 0 1-1.06-1.061 4.5 4.5 0 0 0 0-6.364.75.75 0 0 1 0-1.06Z" />
+          </svg>
+        </span>
+        <!-- Ícono silenciado -->
+        <span id="icon-mute" class="hidden h-5 w-5 shrink-0 items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 text-slate-400">
+            <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 0 0 1.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06ZM17.78 9.22a.75.75 0 1 0-1.06 1.06L18.44 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06l1.72-1.72 1.72 1.72a.75.75 0 1 0 1.06-1.06L20.56 12l1.72-1.72a.75.75 0 1 0-1.06-1.06l-1.72 1.72-1.72-1.72Z" />
+          </svg>
+        </span>
+        <span id="mute-label">Silenciar</span>
+        <!-- Indicador de onda animada -->
+        <span id="wave-indicator" class="ml-1 flex items-end gap-px" aria-hidden="true">
+          <span class="wave-bar inline-block w-0.5 rounded-full bg-brand-300" style="height:8px; animation: wavebar 1s ease-in-out infinite; animation-delay:0ms;"></span>
+          <span class="wave-bar inline-block w-0.5 rounded-full bg-brand-300" style="height:12px; animation: wavebar 1s ease-in-out infinite; animation-delay:150ms;"></span>
+          <span class="wave-bar inline-block w-0.5 rounded-full bg-brand-300" style="height:6px; animation: wavebar 1s ease-in-out infinite; animation-delay:300ms;"></span>
+          <span class="wave-bar inline-block w-0.5 rounded-full bg-brand-300" style="height:10px; animation: wavebar 1s ease-in-out infinite; animation-delay:100ms;"></span>
+        </span>
+      </button>
+    </div>
+  </PageHero>
+
+  <AIApplications />
+  <AIToolkit />
+
+  <section class="section-shell bg-mist pt-0">
+    <Container>
+      <SectionTitle
+        eyebrow="Aplicación práctica"
+        title="Ejemplos de uso responsable dentro de este portafolio"
+        description="La IA se incorpora como apoyo metodológico, no como sustituto del criterio personal ni de la lectura de fuentes académicas."
+      />
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <Card class="h-full">
+          <h3 class="text-xl font-semibold text-slate-950">Organización del conocimiento</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">Generación inicial de esquemas temáticos para ordenar conceptos, preguntas guía y relaciones entre autores antes de redactar versiones finales.</p>
+        </Card>
+        <Card class="h-full">
+          <h3 class="text-xl font-semibold text-slate-950">Mejora de redacción</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">Revisión de claridad, coherencia y estructura expositiva sobre borradores ya construidos por el estudiante, manteniendo revisión humana y control de contenido.</p>
+        </Card>
+        <Card class="h-full">
+          <h3 class="text-xl font-semibold text-slate-950">Planificación de estudio</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">Diseño de cronogramas, secuencias de actividades y rutas de práctica que facilitan continuidad, autorregulación y monitoreo del progreso académico.</p>
+        </Card>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>
+
+<!-- ══════════════════════════════════════════
+     MODAL DE OPINIÓN / CONTINUACIÓN
+     ══════════════════════════════════════════ -->
+<dialog
+  id="opinion-modal"
+  aria-labelledby="modal-title"
+  class="fixed inset-0 z-[200] m-0 flex h-full w-full max-w-none items-center justify-center border-none bg-transparent p-4"
+>
+  <!-- PASO A: Pregunta completa (primera vez o visita lejana) -->
+  <div id="step-question" class="modal-panel modal-card mx-auto w-full max-w-lg">
+    <div class="mb-5 flex justify-center">
+      <span class="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-400/15 text-4xl">🤖</span>
+    </div>
+    <h2 id="modal-title" class="text-center text-2xl font-bold leading-snug text-slate-950">
+      ¿Y usted qué opina del uso de IA en la educación?
+    </h2>
+    <p class="mt-3 text-center text-sm leading-6 text-slate-500">
+      Su perspectiva importa. Elija la opción que mejor refleje su postura actual.
+    </p>
+    <div class="mt-7 grid gap-4 sm:grid-cols-2">
+      <button type="button" data-opinion="a"
+        class="opinion-btn flex flex-col items-center gap-3 rounded-2xl border-2 border-brand-200 bg-brand-50 p-5 text-left transition hover:border-brand-400 hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-400">
+        <span class="text-3xl">✅</span>
+        <div>
+          <p class="font-semibold text-slate-900">La uso con criterio propio</p>
+          <p class="mt-1 text-xs leading-5 text-slate-500">Aprovecho la IA como herramienta y mantengo mi juicio crítico sobre sus resultados.</p>
+        </div>
+      </button>
+      <button type="button" data-opinion="b"
+        class="opinion-btn flex flex-col items-center gap-3 rounded-2xl border-2 border-slate-200 bg-slate-50 p-5 text-left transition hover:border-slate-400 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400">
+        <span class="text-3xl">🤔</span>
+        <div>
+          <p class="font-semibold text-slate-900">Soy escéptico, prefiero evaluar</p>
+          <p class="mt-1 text-xs leading-5 text-slate-500">Me interesa entender sus límites antes de adoptarla en mi proceso académico.</p>
+        </div>
+      </button>
+    </div>
+    <p class="mt-5 text-center text-xs text-slate-400">Su respuesta no se almacena en ningún servidor.</p>
+  </div>
+
+  <!-- PASO B: Visita reciente → ¿Continuar? -->
+  <div id="step-continue" class="modal-panel modal-card mx-auto hidden w-full max-w-md text-center">
+    <span class="mb-4 inline-block text-5xl">👋</span>
+    <h2 class="text-xl font-bold text-slate-950">¡Bienvenido de nuevo!</h2>
+    <p class="mt-3 text-sm leading-7 text-slate-500">
+      Parece que ya estuvo aquí recientemente.<br/>
+      ¿Desea continuar con su visita donde la dejó?
+    </p>
+    <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
+      <button id="btn-yes" type="button"
+        class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 transition hover:bg-brand-400">
+        Sí, continuar 🎵
+      </button>
+      <button id="btn-no" type="button"
+        class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50">
+        No, gracias
+      </button>
+    </div>
+  </div>
+
+  <!-- PASO C: Animación de resultado -->
+  <div id="step-result" class="modal-panel modal-card mx-auto hidden w-full max-w-lg text-center">
+    <div id="result-emoji" class="mb-4 text-6xl">✨</div>
+    <h3 id="result-title" class="text-xl font-bold text-slate-950"></h3>
+    <p id="result-body" class="mt-3 text-sm leading-7 text-slate-600"></p>
+    <div class="mt-8 overflow-hidden rounded-full bg-slate-100" style="height:5px;">
+      <div id="progress-bar" class="h-full rounded-full bg-brand-400" style="width:0%; transition:none;"></div>
+    </div>
+    <p class="mt-2 text-xs text-slate-400">Cargando contenido…</p>
+  </div>
+</dialog>
+
+<!-- Audio de fondo -->
+<audio id="bg-audio" src="/music.mp3" loop preload="none"></audio>
+
+<style>
+  /* ── Modal ── */
+  #opinion-modal::backdrop {
+    background: rgba(8, 17, 31, 0.80);
+    backdrop-filter: blur(6px);
+  }
+  #opinion-modal:not([open]) { display: none; }
+  #opinion-modal[open]       { display: flex; }
+
+  .modal-card {
+    background: #ffffff;
+    border-radius: 1.5rem;
+    padding: 2rem 2rem 1.75rem;
+    box-shadow: 0 32px 80px -12px rgba(8,17,31,0.38);
+    animation: modalIn 0.42s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  :global(.dark) .modal-card { background: #1e293b; }
+  :global(.dark) .modal-card h2,
+  :global(.dark) .modal-card h3 { color: #f1f5f9; }
+  :global(.dark) .modal-card p  { color: #94a3b8; }
+  :global(.dark) .opinion-btn   { border-color:rgba(255,255,255,0.12); background:rgba(255,255,255,0.05); }
+
+  .modal-panel.hidden { display: none; }
+
+  @keyframes modalIn {
+    from { opacity:0; transform:scale(0.88) translateY(18px); }
+    to   { opacity:1; transform:scale(1) translateY(0); }
+  }
+
+  /* ── Emoji pulse ── */
+  @keyframes pulse-once {
+    0%  { transform:scale(1); }
+    40% { transform:scale(1.3); }
+    70% { transform:scale(0.93); }
+    100%{ transform:scale(1); }
+  }
+  .emoji-pulse { animation: pulse-once 0.55s ease both; }
+
+  /* ── Partículas ── */
+  .particle {
+    position:fixed; pointer-events:none; font-size:1.5rem;
+    animation: floatUp 1.9s ease-out forwards; z-index:300;
+  }
+  @keyframes floatUp {
+    0%   { opacity:1; transform:translateY(0) scale(1); }
+    100% { opacity:0; transform:translateY(-240px) scale(0.35); }
+  }
+
+  /* ── Botón silenciar: onda animada ── */
+  @keyframes wavebar {
+    0%,100% { transform: scaleY(1); }
+    50%     { transform: scaleY(0.3); }
+  }
+  #mute-btn.is-muted .wave-bar { animation: none; opacity:0.25; }
+  #mute-btn.is-muted { opacity:0.6; }
+
+  /* bg/8 no existe en Tailwind → lo ponemos en CSS */
+  .bg-white\/8 { background-color: rgba(255,255,255,0.08); }
+</style>
+
+<script>
+  /* ─── Constantes ─────────────────────────────────────── */
+  const LS_DONE    = 'ia-opinion-done';
+  const LS_LAST    = 'ia-last-visit';
+  const LS_POS     = 'ia-audio-pos';
+  const LONG_AGO   = 30 * 60 * 1000; // 30 minutos
+
+  const RESPONSES: Record<string, { emoji:string; title:string; body:string; particles:string[] }> = {
+    a: {
+      emoji: '🚀',
+      title: '¡Excelente postura!',
+      body: 'Usar la IA con criterio es exactamente lo que proponen UNESCO (2023) y el Departamento de Educación de EE. UU. Esta página explora ese equilibrio en profundidad.',
+      particles: ['✅','💡','📚','🎯','⭐','🔥'],
+    },
+    b: {
+      emoji: '🔍',
+      title: 'El escepticismo también es valioso',
+      body: 'El GEM Report UNESCO (2023) advierte que la tecnología debe demostrar valor antes de escalar. Esta sección le ayudará a construir su propio criterio fundamentado.',
+      particles: ['🤔','📖','🔬','💭','🧠','⚖️'],
+    },
+  };
+
+  /* ─── Helpers de audio ───────────────────────────────── */
+  function getAudio(): HTMLAudioElement | null {
+    return document.getElementById('bg-audio') as HTMLAudioElement | null;
+  }
+
+  function startAudio(fromSaved = false) {
+    const audio = getAudio();
+    if (!audio) return;
+    audio.volume = 0.13;
+    if (fromSaved) {
+      const saved = parseFloat(localStorage.getItem(LS_POS) ?? '0');
+      if (!isNaN(saved) && saved > 0) audio.currentTime = saved;
+    }
+    audio.play().catch(() => {});
+    showAudioBar();
+  }
+
+  function showAudioBar() {
+    const bar = document.getElementById('audio-bar');
+    bar?.classList.remove('hidden');
+    bar?.classList.add('flex');
+  }
+
+  function saveState() {
+    const audio = getAudio();
+    if (audio && !audio.paused) {
+      localStorage.setItem(LS_POS, audio.currentTime.toString());
+    }
+    localStorage.setItem(LS_LAST, Date.now().toString());
+  }
+
+  /* ─── Partículas ─────────────────────────────────────── */
+  function launchParticles(emojis: string[]) {
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+    emojis.forEach((e, i) => {
+      const el = document.createElement('span');
+      el.className = 'particle';
+      el.textContent = e;
+      el.style.left = `${cx + (Math.random() - 0.5) * 320}px`;
+      el.style.top  = `${cy + (Math.random() - 0.5) * 200}px`;
+      el.style.animationDelay = `${i * 85}ms`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2400);
+    });
+  }
+
+  /* ─── Mostrar resultado y cerrar ─────────────────────── */
+  function showResult(opinion: string, closeModal: () => void) {
+    const res = RESPONSES[opinion] ?? RESPONSES['a'];
+    const s2    = document.getElementById('step-result');
+    const emoji = document.getElementById('result-emoji');
+    const title = document.getElementById('result-title');
+    const body  = document.getElementById('result-body');
+    const bar   = document.getElementById('progress-bar');
+
+    // Ocultar todos los pasos y mostrar resultado
+    document.querySelectorAll('.modal-panel').forEach(p => p.classList.add('hidden'));
+    s2?.classList.remove('hidden');
+
+    if (emoji) { emoji.textContent = res.emoji; emoji.classList.add('emoji-pulse'); }
+    if (title) title.textContent = res.title;
+    if (body)  body.textContent  = res.body;
+
+    launchParticles(res.particles);
+
+    if (bar) {
+      requestAnimationFrame(() => {
+        bar.style.transition = 'width 2.3s ease';
+        bar.style.width = '100%';
+      });
+    }
+    setTimeout(closeModal, 2700);
+  }
+
+  /* ─── Botón silenciar ────────────────────────────────── */
+  function initMuteBtn() {
+    const btn       = document.getElementById('mute-btn');
+    const iconSound = document.getElementById('icon-sound');
+    const iconMute  = document.getElementById('icon-mute');
+    const label     = document.getElementById('mute-label');
+    const audio     = getAudio();
+    if (!btn || !audio) return;
+
+    btn.addEventListener('click', () => {
+      audio.muted = !audio.muted;
+      const muted = audio.muted;
+      btn.classList.toggle('is-muted', muted);
+      btn.setAttribute('aria-label', muted ? 'Activar música de fondo' : 'Silenciar música de fondo');
+      if (iconSound) iconSound.classList.toggle('hidden', muted);
+      if (iconMute)  { iconMute.classList.toggle('hidden', !muted); iconMute.classList.toggle('flex', muted); }
+      if (label)     label.textContent = muted ? 'Activar sonido' : 'Silenciar';
+    });
+  }
+
+  /* ─── Lógica principal del modal ─────────────────────── */
+  function initOpinionModal() {
+    const modal  = document.getElementById('opinion-modal') as HTMLDialogElement | null;
+    if (!modal) return;
+
+    const done      = localStorage.getItem(LS_DONE);
+    const lastVisit = localStorage.getItem(LS_LAST);
+    const now       = Date.now();
+    const elapsed   = lastVisit ? now - parseInt(lastVisit) : Infinity;
+    const isLongAgo = elapsed >= LONG_AGO;
+
+    const closeModal = () => {
+      modal.close();
+      showAudioBar();
+    };
+
+    /* ── Caso 1: Nunca visitó o fue hace mucho → pregunta completa ── */
+    if (!done || isLongAgo) {
+      // Limpiar estado si fue hace mucho
+      if (isLongAgo) localStorage.removeItem(LS_POS);
+
+      const stepQ = document.getElementById('step-question');
+      document.querySelectorAll('.modal-panel').forEach(p => p.classList.add('hidden'));
+      stepQ?.classList.remove('hidden');
+
+      setTimeout(() => modal.showModal(), 650);
+
+      modal.querySelectorAll<HTMLButtonElement>('.opinion-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const opinion = btn.dataset.opinion ?? 'a';
+          localStorage.setItem(LS_DONE, '1');
+          startAudio(false);
+          showResult(opinion, closeModal);
+        });
+      });
+
+    /* ── Caso 2: Regresó pronto → ¿continuar? ── */
+    } else {
+      const stepC = document.getElementById('step-continue');
+      document.querySelectorAll('.modal-panel').forEach(p => p.classList.add('hidden'));
+      stepC?.classList.remove('hidden');
+
+      setTimeout(() => modal.showModal(), 650);
+
+      document.getElementById('btn-yes')?.addEventListener('click', () => {
+        startAudio(true); // retoma desde el minuto guardado
+        closeModal();
+      });
+
+      document.getElementById('btn-no')?.addEventListener('click', () => {
+        closeModal();
+      });
+    }
+
+    /* Permitir cerrar con Escape */
+    modal.addEventListener('cancel', () => {
+      localStorage.setItem(LS_DONE, '1');
+    });
+  }
+
+  /* ─── Guardar estado al salir ────────────────────────── */
+  function attachSaveHandlers() {
+    window.addEventListener('pagehide', saveState, { once: true });
+    document.addEventListener('astro:before-swap', saveState, { once: true });
+
+    // Guardar posición cada 5 s mientras esté en la página
+    const interval = setInterval(() => {
+      const audio = getAudio();
+      if (audio && !audio.paused) {
+        localStorage.setItem(LS_POS, audio.currentTime.toString());
+      }
+    }, 5000);
+
+    document.addEventListener('astro:before-swap', () => clearInterval(interval), { once: true });
+  }
+
+  /* ─── Inicializar todo ───────────────────────────────── */
+  function init() {
+    initOpinionModal();
+    initMuteBtn();
+    attachSaveHandlers();
+  }
+
+  init();
+  document.addEventListener('astro:after-swap', init);
+</script>

@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+
+  /* Light theme body */
+  body {
+    @apply bg-slate-50 text-slate-800;
+    background-image:
+      radial-gradient(circle at top left, rgba(40, 155, 255, 0.08), transparent 28%),
+      radial-gradient(circle at 80% 10%, rgba(255, 214, 143, 0.08), transparent 26%);
+  }
+
+  ::selection {
+    @apply bg-brand-300 text-slate-950;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  summary {
+    @apply outline-none transition duration-200;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    @apply ring-2 ring-brand-300 ring-offset-2;
+  }
+
+  .dark a:focus-visible,
+  .dark button:focus-visible,
+  .dark input:focus-visible,
+  .dark textarea:focus-visible,
+  .dark summary:focus-visible {
+    @apply ring-offset-slate-950;
+  }
+
+  img {
+    @apply block max-w-full;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-3xl border border-slate-200/70 bg-white/90 shadow-panel backdrop-blur;
+  }
+
+  .dark .surface-card {
+    @apply border-white/10 bg-slate-800/80 text-slate-100;
+  }
+
+  .surface-dark {
+    @apply rounded-3xl border border-white/10 bg-white/5 shadow-panel backdrop-blur;
+  }
+
+  .section-shell {
+    @apply py-16 sm:py-20;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center rounded-full border border-brand-200/80 bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-brand-700;
+  }
+
+  .dark .eyebrow {
+    @apply border-brand-300/30 bg-brand-400/10 text-brand-300;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-300 via-white to-amber-200 bg-clip-text text-transparent;
+  }
+}
+
+/* ─── Dark mode global overrides ─────────────────────────────────────────── */
+
+/* Section backgrounds */
+.dark .bg-mist,
+.dark section.bg-mist {
+  background-color: #0f172a; /* slate-900 */
+}
+
+.dark .bg-white,
+.dark section.bg-white {
+  background-color: #1e293b; /* slate-800 */
+}
+
+/* Text color overrides */
+.dark .text-slate-950,
+.dark h1.text-slate-950,
+.dark h2.text-slate-950,
+.dark h3.text-slate-950 {
+  color: #f1f5f9; /* slate-100 */
+}
+
+.dark .text-slate-600 {
+  color: #94a3b8; /* slate-400 */
+}
+
+.dark .text-slate-500 {
+  color: #94a3b8;
+}
+
+.dark .text-slate-400 {
+  color: #64748b; /* slate-500 */
+}
+
+/* Prose (blog content) in dark mode */
+.dark .prose {
+  color: #cbd5e1; /* slate-300 */
+}
+
+.dark .prose-slate .prose-headings\:text-slate-950 h1,
+.dark .prose-slate .prose-headings\:text-slate-950 h2,
+.dark .prose-slate .prose-headings\:text-slate-950 h3,
+.dark .prose-slate .prose-headings\:text-slate-950 h4,
+.dark .prose h1,
+.dark .prose h2,
+.dark .prose h3,
+.dark .prose h4 {
+  color: #f1f5f9;
+}
+
+.dark .prose a {
+  color: #5ab8ff;
+}
+
+.dark .prose strong {
+  color: #f1f5f9;
+}
+
+.dark .prose blockquote {
+  color: #94a3b8;
+  border-left-color: #289bff;
+}
+
+.dark .prose li {
+  color: #cbd5e1;
+}
+
+/* Card accent overrides in dark mode */
+.dark .bg-slate-50 {
+  background-color: #1e293b;
+}
+
+/* Badge overrides in dark mode */
+.dark .border-brand-100 {
+  border-color: rgba(40, 155, 255, 0.2);
+}
+
+.dark .bg-brand-50 {
+  background-color: rgba(40, 155, 255, 0.1);
+}
+
+.dark .text-brand-700 {
+  color: #8fd0ff;
+}
+
+/* Timeline / numbered step overrides */
+.dark .border-slate-200 {
+  border-color: rgba(255,255,255,0.1);
+}
+
+/* Input / form elements */
+.dark input,
+.dark textarea {
+  @apply border-white/10 bg-slate-800 text-slate-100 placeholder:text-slate-500;
+}
+
+/* Botón variante secondary en dark mode */
+.dark .border-slate-200.bg-white.text-slate-900,
+.dark [class*="border-slate-200"][class*="bg-white"][class*="text-slate-900"] {
+  background-color: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.15);
+  color: #f1f5f9;
+}
+
+/* Badge tono light en dark mode */
+.dark .border-slate-200.bg-white.text-slate-700 {
+  background-color: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.15);
+  color: #cbd5e1;
+}
+
+/* Tarjetas de publicación en dark mode */
+.dark .rounded-3xl.border-slate-200\/70.bg-white {
+  background-color: #1e293b;
+  border-color: rgba(255,255,255,0.1);
+}
+
+.dark .text-slate-900 {
+  color: #f1f5f9;
+}
+
+/* Border overrides */
+.dark .border-slate-200 {
+  border-color: rgba(255,255,255,0.1);
+}
+
+.dark .border-slate-100 {
+  border-color: rgba(255,255,255,0.08);
+}
+
+/* Hover text en tarjetas */
+.dark .hover\:text-brand-700:hover {
+  color: #8fd0ff;
+}
+
+/* Texto brand-700 en dark mode */
+.dark .text-brand-700 {
+  color: #8fd0ff;
+}
+
+/* Texto brand-600 en dark mode */
+.dark .text-brand-600 {
+  color: #5ab8ff;
+}
+
+/* Prose slug article specific */
+.dark article .prose-headings\:text-slate-950 {
+  color: #f1f5f9;
+}
+
+/* Responsive: overflow control */
+html, body {
+  overflow-x: hidden;
+}
+
+/* Smooth transitions for theme switch */
+body,
+.surface-card,
+section,
+header,
+footer {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(26px);
+  filter: blur(10px);
+  transition: opacity 0.7s ease, transform 0.7s ease, filter 0.7s ease;
+  will-change: opacity, transform, filter;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}

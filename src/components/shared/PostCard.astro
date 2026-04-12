@@ -1,0 +1,78 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import Card from '@/components/ui/Card.astro';
+import { formatDate } from '@/utils/formatDate';
+
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  category: string;
+  date: Date;
+  tags: string[];
+  image?: string;
+  imageAlt?: string;
+  shareable?: boolean;
+}
+
+const { title, description, href, category, date, tags, image, imageAlt, shareable = false } = Astro.props;
+---
+
+<Card class="overflow-hidden p-0">
+  {image && <img class="h-56 w-full object-cover" src={image} alt={imageAlt ?? title} loading="lazy" />}
+  <div class="p-6 sm:p-8">
+    <div class="flex flex-wrap items-center gap-3">
+      <Badge label={category} tone="brand" />
+      <span class="text-sm text-slate-500">{formatDate(date)}</span>
+    </div>
+    <h3 class="mt-5 text-2xl font-semibold text-slate-950">
+      <a class="hover:text-brand-700" href={href}>{title}</a>
+    </h3>
+    <p class="mt-3 text-sm leading-7 text-slate-600">{description}</p>
+    <div class="mt-5 flex flex-wrap gap-2">
+      {tags.map((tag) => <Badge label={tag} />)}
+    </div>
+    {shareable && (
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="inline-flex items-center rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-500" href={href}>
+          Leer articulo
+        </a>
+        <button
+          type="button"
+          class="share-post-btn inline-flex items-center rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-brand-300 hover:text-brand-700"
+          data-url={href}
+        >
+          Compartir
+        </button>
+      </div>
+    )}
+  </div>
+</Card>
+
+<script>
+  function setupShareButtons() {
+    document.querySelectorAll('.share-post-btn').forEach((button) => {
+      const element = button as HTMLButtonElement & { __shareReady?: boolean };
+      if (element.__shareReady) return;
+      element.__shareReady = true;
+
+      element.addEventListener('click', async () => {
+        const url = new URL(element.dataset.url ?? '/', window.location.origin).toString();
+
+        try {
+          await navigator.clipboard.writeText(url);
+          const label = element.textContent;
+          element.textContent = 'Enlace copiado';
+          window.setTimeout(() => {
+            element.textContent = label;
+          }, 1800);
+        } catch {
+          window.prompt('Copia este enlace:', url);
+        }
+      });
+    });
+  }
+
+  setupShareButtons();
+  document.addEventListener('astro:after-swap', setupShareButtons);
+</script>

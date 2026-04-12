@@ -1,0 +1,31 @@
+---
+import Container from '@/components/shared/Container.astro';
+import Card from '@/components/ui/Card.astro';
+import SectionTitle from '@/components/ui/SectionTitle.astro';
+import { homeSections } from '@/data/sections';
+---
+
+<section class="section-shell bg-mist">
+  <Container>
+    <SectionTitle
+      eyebrow="Estructura"
+      title="Cuatro áreas articuladas para evidenciar aprendizaje y autoeficacia"
+      description="Cada sección responde a un objetivo claro: definir el proyecto, investigar con criterio, desarrollar contenido y usar IA como apoyo académico responsable."
+    />
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      {
+        homeSections.map((section) => (
+          <a href={section.href} class="group block">
+            <Card class="h-full border-slate-200 transition group-hover:-translate-y-1 group-hover:border-brand-200 group-hover:shadow-xl">
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-600">{section.eyebrow}</p>
+              <h3 class="mt-4 text-2xl font-semibold text-slate-950">{section.title}</h3>
+              <p class="mt-4 text-sm leading-7 text-slate-600">{section.description}</p>
+              <span class="mt-6 inline-flex text-sm font-semibold text-brand-700">Explorar sección</span>
+            </Card>
+          </a>
+        ))
+      }
+    </div>
+  </Container>
+</section>

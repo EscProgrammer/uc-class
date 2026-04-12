@@ -1,0 +1,21 @@
+---
+import Container from '@/components/shared/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página no encontrada" description="La página solicitada no existe o fue movida dentro del portafolio académico.">
+  <section class="section-shell bg-slate-950 bg-hero-glow text-white">
+    <Container class="py-24 text-center sm:py-32">
+      <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand-200">Error 404</p>
+      <h1 class="mt-6 text-4xl font-bold tracking-tight sm:text-5xl">La página que buscas no está disponible.</h1>
+      <p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-300">
+        Puedes volver al inicio o continuar explorando las secciones principales del portafolio digital.
+      </p>
+      <div class="mt-8 flex justify-center gap-4">
+        <Button href="/">Volver al inicio</Button>
+        <Button href="/blog" variant="ghost">Ir al blog</Button>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

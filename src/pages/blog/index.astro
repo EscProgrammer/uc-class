@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Container from '@/components/shared/Container.astro';
+import PageHero from '@/components/shared/PageHero.astro';
+import PostCard from '@/components/shared/PostCard.astro';
+import SectionTitle from '@/components/ui/SectionTitle.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout
+  title="Blog"
+  description="Entradas sobre autoeficacia académica, investigación, formación continua e inteligencia artificial aplicada a la educación superior."
+>
+  <PageHero
+    eyebrow="Blog"
+    title="Entradas para profundizar la reflexión académica del portafolio"
+    description="Cada entrada parte de fuentes académicas especializadas y propone una lectura crítica sobre los temas centrales del portafolio."
+    tags={[
+      { label: 'Autoeficacia' },
+      { label: 'Investigación' },
+      { label: 'Inteligencia artificial' },
+    ]}
+  />
+
+  <section class="section-shell bg-mist">
+    <Container>
+      <SectionTitle
+        eyebrow="Publicaciones"
+        title="Listado completo de entradas"
+        description="Textos académicos organizados por temática, con referencias de organismos internacionales, investigadores y marcos de competencias vigentes."
+      />
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
+        {
+          posts.map((post) => (
+            <PostCard
+              title={post.data.title}
+              description={post.data.description}
+              href={`/blog/${post.slug}`}
+              category={post.data.category}
+              date={post.data.date}
+              tags={post.data.tags}
+              image={post.data.featuredImage}
+              imageAlt={post.data.featuredImageAlt}
+              shareable={true}
+            />
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

@@ -1,0 +1,81 @@
+---
+interface Props {
+  as?: keyof HTMLElementTagNameMap;
+  text: string;
+  class?: string;
+  delay?: number;
+}
+
+const { as = 'h1', text, class: className = '', delay = 3000 } = Astro.props;
+const Tag = as;
+---
+
+<Tag class={`typing-headline ${className}`} data-typing-text={text} data-typing-delay={String(delay)} aria-label={text}>
+  <span class="typing-headline__text"></span>
+  <span class="typing-headline__cursor" aria-hidden="true"></span>
+</Tag>
+
+<style>
+  .typing-headline {
+    display: block;
+  }
+
+  .typing-headline__text {
+    display: inline;
+    min-height: 1em;
+  }
+
+  .typing-headline__cursor {
+    display: inline-block;
+    width: 0.08em;
+    min-width: 0.08em;
+    height: 0.95em;
+    margin-left: 0.08em;
+    border-radius: 999px;
+    background: currentColor;
+    animation: typing-cursor-blink 0.9s infinite;
+    vertical-align: -0.08em;
+  }
+
+  @keyframes typing-cursor-blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.15; }
+  }
+</style>
+
+<script>
+  function setupTypingHeadlines() {
+    document.querySelectorAll('.typing-headline').forEach((node) => {
+      const element = node as HTMLElement & { __typingReady?: boolean; __typingTimer?: number };
+      if (element.__typingReady) return;
+      element.__typingReady = true;
+
+      const text = element.dataset.typingText ?? '';
+      const delay = Number(element.dataset.typingDelay ?? '3000');
+      const output = element.querySelector('.typing-headline__text');
+      if (!output) return;
+
+      let index = 0;
+
+      const type = () => {
+        if (index <= text.length) {
+          output.textContent = text.slice(0, index);
+          index += 1;
+          window.setTimeout(type, 60);
+          return;
+        }
+
+        window.setTimeout(() => {
+          index = 0;
+          output.textContent = '';
+          type();
+        }, delay);
+      };
+
+      type();
+    });
+  }
+
+  setupTypingHeadlines();
+  document.addEventListener('astro:after-swap', setupTypingHeadlines);
+</script>

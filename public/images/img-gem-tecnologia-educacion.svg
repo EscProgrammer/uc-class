@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A1A2E"/>
+      <stop offset="100%" stop-color="#16213E"/>
+    </linearGradient>
+    <linearGradient id="accent6" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E63946"/>
+      <stop offset="100%" stop-color="#FF6B6B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#bg6)"/>
+
+  <!-- Barra de color GEM -->
+  <rect x="0" y="0" width="8" height="520" fill="url(#accent6)"/>
+  <rect x="8" y="0" width="792" height="5" fill="#E63946" opacity="0.4"/>
+
+  <!-- Elementos decorativos: engranajes y tecnología -->
+  <g opacity="0.07">
+    <circle cx="680" cy="120" r="90" fill="none" stroke="white" stroke-width="2"/>
+    <circle cx="680" cy="120" r="70" fill="none" stroke="white" stroke-width="1"/>
+    <!-- Dientes del engranaje -->
+    <rect x="668" y="25" width="24" height="14" rx="3" fill="white"/>
+    <rect x="668" y="201" width="24" height="14" rx="3" fill="white"/>
+    <rect x="585" y="108" width="14" height="24" rx="3" fill="white"/>
+    <rect x="761" y="108" width="14" height="24" rx="3" fill="white"/>
+  </g>
+
+  <!-- Pregunta central del informe -->
+  <g transform="translate(460, 200)">
+    <rect x="0" y="0" width="280" height="160" rx="16" fill="rgba(230,57,70,0.12)" stroke="rgba(230,57,70,0.3)" stroke-width="1.5"/>
+    <text x="140" y="40" font-family="Georgia, serif" font-size="15" fill="rgba(255,255,255,0.7)" text-anchor="middle" font-style="italic">¿La tecnología sirve</text>
+    <text x="140" y="62" font-family="Georgia, serif" font-size="15" fill="rgba(255,255,255,0.7)" text-anchor="middle" font-style="italic">a la educación</text>
+    <text x="140" y="84" font-family="Georgia, serif" font-size="15" fill="rgba(255,255,255,0.7)" text-anchor="middle" font-style="italic">o la educación</text>
+    <text x="140" y="106" font-family="Georgia, serif" font-size="15" fill="rgba(255,255,255,0.7)" text-anchor="middle" font-style="italic">sirve a</text>
+    <text x="140" y="128" font-family="Georgia, serif" font-size="15" fill="#E63946" text-anchor="middle" font-style="italic" font-weight="600">la tecnología?</text>
+  </g>
+
+  <!-- Logo UNESCO / GEM -->
+  <rect x="40" y="36" width="190" height="36" rx="4" fill="rgba(255,255,255,0.08)"/>
+  <text x="135" y="60" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="white" text-anchor="middle" letter-spacing="1">UNESCO · GEM REPORT</text>
+
+  <line x1="40" y1="92" x2="760" y2="92" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+
+  <!-- Texto principal -->
+  <text x="40" y="140" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.5)" letter-spacing="3">INFORME DE SEGUIMIENTO DE LA EDUCACIÓN</text>
+
+  <text x="40" y="194" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="white">Technology</text>
+  <text x="40" y="238" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="white">in Education:</text>
+  <text x="40" y="292" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#E63946">A Tool on</text>
+  <text x="40" y="328" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#E63946">Whose Terms?</text>
+
+  <text x="40" y="368" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.6)">Uso crítico y regulado de la tecnología</text>
+  <text x="40" y="388" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.6)">en sistemas educativos nacionales</text>
+
+  <!-- Tags -->
+  <g transform="translate(40, 408)">
+    <rect x="0" y="0" width="120" height="26" rx="5" fill="rgba(230,57,70,0.25)" stroke="rgba(230,57,70,0.5)" stroke-width="1"/>
+    <text x="60" y="18" font-family="Arial" font-size="10" fill="#E63946" text-anchor="middle">Regulación ed-tech</text>
+    <rect x="130" y="0" width="110" height="26" rx="5" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <text x="185" y="18" font-family="Arial" font-size="10" fill="rgba(255,255,255,0.6)" text-anchor="middle">Evidencia empírica</text>
+  </g>
+
+  <line x1="40" y1="454" x2="420" y2="454" stroke="#E63946" stroke-width="2" opacity="0.5"/>
+  <text x="40" y="480" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.5)">UNESCO Global Education Monitoring Report · 2023</text>
+  <text x="40" y="498" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.3)">© UNESCO — Acceso abierto para uso educativo</text>
+</svg>

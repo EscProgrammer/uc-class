@@ -1,0 +1,126 @@
+---
+import Container from '@/components/shared/Container.astro';
+import Badge from '@/components/ui/Badge.astro';
+import TypingHeadline from '@/components/shared/TypingHeadline.astro';
+
+interface TagItem {
+  label: string;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  tags?: TagItem[];
+  animateTitle?: boolean;
+  particles?: boolean;
+}
+
+const { eyebrow, title, description, tags = [], animateTitle = false, particles = false } = Astro.props;
+const particlesId = `particles-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+
+<section class="relative overflow-hidden border-b border-white/10 bg-slate-950 bg-hero-glow">
+  {particles && <div id={particlesId} class="pointer-events-auto absolute inset-0 z-0 opacity-90"></div>}
+  <div class="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_20%_20%,rgba(40,155,255,0.2),transparent_28%),radial-gradient(circle_at_80%_15%,rgba(255,210,122,0.14),transparent_24%)]"></div>
+  <Container class="py-16 sm:py-20">
+    <div class="relative z-10 max-w-4xl">
+      <span class="eyebrow border-white/10 bg-white/5 text-brand-200">{eyebrow}</span>
+      {
+        animateTitle ? (
+          <TypingHeadline
+            as="h1"
+            text={title}
+            class="mt-6 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl"
+          />
+        ) : (
+          <h1 class="mt-6 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            {title}
+          </h1>
+        )
+      }
+      <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-300">{description}</p>
+
+      {
+        tags.length > 0 && (
+          <div class="mt-8 flex flex-wrap gap-3">
+            {tags.map((tag) => <Badge label={tag.label} tone="dark" />)}
+          </div>
+        )
+      }
+      <slot />
+    </div>
+  </Container>
+</section>
+
+{
+  particles && (
+    <script is:inline define:vars={{ particlesId }}>
+      const loadParticles = () => {
+        const setup = () => {
+          const target = document.getElementById(particlesId);
+          if (!target || target.dataset.ready === 'true' || typeof window.particlesJS !== 'function') return;
+          target.dataset.ready = 'true';
+          window.particlesJS(particlesId, {
+            particles: {
+              number: { value: 58, density: { enable: true, value_area: 900 } },
+              color: { value: ['#289bff', '#8fd0ff', '#ffd27a'] },
+              shape: { type: 'circle' },
+              opacity: { value: 0.5, random: true },
+              size: { value: 3, random: true },
+              line_linked: {
+                enable: true,
+                distance: 140,
+                color: '#5ab8ff',
+                opacity: 0.16,
+                width: 1,
+              },
+              move: {
+                enable: true,
+                speed: 1.5,
+                direction: 'none',
+                random: true,
+                straight: false,
+                out_mode: 'out',
+              },
+            },
+            interactivity: {
+              detect_on: 'canvas',
+              events: {
+                onhover: { enable: true, mode: 'grab' },
+                onclick: { enable: true, mode: 'push' },
+                resize: true,
+              },
+              modes: {
+                grab: { distance: 160, line_linked: { opacity: 0.28 } },
+                push: { particles_nb: 3 },
+              },
+            },
+            retina_detect: true,
+          });
+        };
+
+        if (typeof window.particlesJS === 'function') {
+          setup();
+          return;
+        }
+
+        const existing = document.querySelector('script[data-particles-lib="true"]');
+        if (existing) {
+          existing.addEventListener('load', setup, { once: true });
+          return;
+        }
+
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js';
+        script.async = true;
+        script.dataset.particlesLib = 'true';
+        script.addEventListener('load', setup, { once: true });
+        document.head.appendChild(script);
+      };
+
+      loadParticles();
+      document.addEventListener('astro:after-swap', loadParticles);
+    </script>
+  )
+}

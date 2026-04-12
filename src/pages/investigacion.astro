@@ -1,0 +1,24 @@
+---
+import ResearchProcess from '@/components/research/ResearchProcess.astro';
+import SourceGrid from '@/components/research/SourceGrid.astro';
+import PageHero from '@/components/shared/PageHero.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Investigación"
+  description="Sección dedicada a la búsqueda, selección y análisis crítico de información académica en bases bibliográficas y repositorios digitales."
+>
+  <PageHero
+    eyebrow="Búsqueda y selección"
+    title="Investigar con criterio para construir conocimiento confiable y pertinente"
+    description="La investigación no se reduce a recopilar enlaces. Aquí se documenta cómo se definieron criterios, se contrastaron fuentes y se procesó la información de manera crítica y reflexiva."
+    tags={[
+      { label: 'Repositorios científicos' },
+      { label: 'Curaduría digital' },
+      { label: 'Análisis reflexivo' },
+    ]}
+  />
+  <ResearchProcess />
+  <SourceGrid />
+</BaseLayout>

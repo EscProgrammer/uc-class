@@ -1,0 +1,28 @@
+---
+import Container from '@/components/shared/Container.astro';
+import Timeline from '@/components/shared/Timeline.astro';
+import Card from '@/components/ui/Card.astro';
+import SectionTitle from '@/components/ui/SectionTitle.astro';
+import { researchSteps, selectionCriteria } from '@/data/research';
+---
+
+<section class="section-shell bg-mist">
+  <Container>
+    <SectionTitle
+      eyebrow="Metodología"
+      title="Cómo se investigó y por qué se eligieron estas fuentes"
+      description="La búsqueda de información se planteó como un proceso sistemático de delimitación, rastreo, descarte y síntesis para garantizar relevancia y rigor."
+    />
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+      <Timeline items={researchSteps} />
+
+      <Card class="h-fit">
+        <h3 class="text-2xl font-semibold text-slate-950">Criterios de selección</h3>
+        <ul class="mt-6 space-y-4 text-sm leading-7 text-slate-600">
+          {selectionCriteria.map((criterion) => <li class="rounded-2xl bg-slate-50 px-4 py-3">{criterion}</li>)}
+        </ul>
+      </Card>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,455 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import Container from '@/components/shared/Container.astro';
+import TypingHeadline from '@/components/shared/TypingHeadline.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import { formatDate } from '@/utils/formatDate';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+const pageUrl = Astro.url.href;
+const imageCitation = `${post.data.title}. ${formatDate(post.data.date)}. ${pageUrl}`;
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  image={post.data.featuredImage}
+  type="article"
+  publishedTime={post.data.date.toISOString()}
+  tags={post.data.tags}
+>
+  <!-- Hero del artículo -->
+  <section class="border-b border-white/10 bg-slate-950 bg-hero-glow text-white">
+    <Container class="py-16 sm:py-20">
+      <Button href="/blog" variant="ghost" size="sm">← Volver al blog</Button>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <Badge label={post.data.category} tone="dark" />
+        <span class="text-sm text-slate-300">{formatDate(post.data.date)}</span>
+      </div>
+      <TypingHeadline
+        as="h1"
+        text={post.data.title}
+        class="mt-6 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl"
+      />
+      <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-300">{post.data.description}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        {post.data.tags.map((tag) => <Badge label={tag} tone="dark" />)}
+      </div>
+    </Container>
+  </section>
+
+  <article class="section-shell bg-mist">
+    <Container class="max-w-4xl">
+
+      {post.data.featuredImage && (
+        <div class="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-panel">
+
+          <div class="post-img-wrap group relative aspect-video overflow-hidden bg-slate-100">
+            <img
+              id={`img-${post.slug}`}
+              class="post-featured-img h-full w-full object-cover transition-all duration-500"
+              src={post.data.featuredImage}
+              alt={post.data.featuredImageAlt ?? post.data.title}
+              loading="eager"
+            />
+          </div>
+
+          <div class="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+            {post.data.featuredImageCredit && (
+              <p class="flex-1 text-xs leading-5 text-slate-500">
+                <span class="font-semibold text-slate-700">Imagen:</span> {post.data.featuredImageCredit}
+              </p>
+            )}
+
+            <div class="flex shrink-0 flex-wrap gap-2">
+              <button
+                type="button"
+                data-action="cita"
+                data-citation={imageCitation}
+                class="img-action-btn inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-brand-300 hover:text-brand-700"
+              >
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" /></svg>
+                cita
+              </button>
+
+              <button
+                type="button"
+                data-action="compartir"
+                data-url={pageUrl}
+                data-title={post.data.title}
+                class="img-action-btn inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-brand-300 hover:text-brand-700"
+              >
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z" /></svg>
+                compartir articulo
+              </button>
+
+              <a
+                href={post.data.featuredImage}
+                download
+                target="_blank"
+                rel="noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-brand-300 hover:text-brand-700"
+              >
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+                descargar
+              </a>
+
+              <button
+                type="button"
+                data-action="modal"
+                data-img={post.data.featuredImage}
+                data-alt={post.data.featuredImageAlt ?? post.data.title}
+                class="img-action-btn inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700 transition hover:bg-brand-100"
+              >
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" /></svg>
+                ver
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <!-- Contenido del artículo -->
+      <div class="post-content prose prose-slate mt-10 max-w-none prose-headings:font-display prose-headings:text-slate-950 prose-p:leading-8 prose-a:text-brand-700 prose-strong:text-slate-950 prose-blockquote:border-brand-300 prose-blockquote:text-slate-700 prose-li:leading-7">
+        <Content />
+      </div>
+    </Container>
+  </article>
+
+  <!-- Modal para ver imagen completa -->
+  <dialog
+    id="img-modal"
+    class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    style="max-width: 100%; max-height: 100%; width: 100%; height: 100%; margin: 0; padding: 0; border: none; background: transparent;"
+  >
+    <div class="relative mx-auto flex max-h-screen max-w-5xl flex-col items-center justify-center p-4">
+      <button
+        id="modal-close"
+        type="button"
+        class="absolute -top-2 -right-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-950 shadow-lg transition hover:bg-slate-100"
+        aria-label="Cerrar"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+      </button>
+      <img
+        id="modal-img"
+        src=""
+        alt=""
+        class="max-h-[85vh] max-w-full rounded-2xl object-contain shadow-2xl"
+      />
+      <p id="modal-caption" class="mt-4 max-w-2xl text-center text-xs leading-5 text-white/70"></p>
+    </div>
+  </dialog>
+
+  <!-- Toast de confirmación -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-[200] -translate-x-1/2 translate-y-4 rounded-full border border-white/10 bg-slate-950 px-5 py-3 text-sm font-medium text-white opacity-0 shadow-xl transition-all duration-300"
+  >
+    ✓ Copiado al portapapeles
+  </div>
+</BaseLayout>
+
+<style>
+  .post-featured-img {
+    filter: grayscale(0%);
+  }
+
+  .post-img-wrap:hover .post-featured-img {
+    filter: grayscale(100%);
+    transform: scale(1.02);
+  }
+
+  dialog::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+  }
+  dialog:not([open]) {
+    display: none;
+  }
+  dialog[open] {
+    display: flex;
+  }
+
+  :global(.article-toc) {
+    margin: 2.25rem 0;
+    border: 1px solid rgb(226 232 240);
+    border-radius: 1.75rem;
+    background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(248,250,252,1) 100%);
+    padding: 1.5rem;
+    box-shadow: 0 22px 40px -28px rgba(15, 23, 42, 0.28);
+  }
+
+  :global(.article-toc__header) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  :global(.article-toc__title) {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(37 99 235);
+  }
+
+  :global(.article-toc__subtitle) {
+    margin: 0;
+    color: rgb(71 85 105);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  :global(.article-toc__list) {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  @media (min-width: 768px) {
+    :global(.article-toc__list) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  :global(.article-toc__link) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.9rem;
+    border-radius: 1.15rem;
+    border: 1px solid rgb(226 232 240);
+    background: rgba(255,255,255,0.9);
+    padding: 1rem 1rem 1rem 0.95rem;
+    color: rgb(15 23 42);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  :global(.article-toc__index) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: rgb(239 246 255);
+    color: rgb(29 78 216);
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  :global(.article-toc__label) {
+    display: block;
+  }
+
+  :global(.article-toc__link:hover) {
+    background: rgb(239 246 255);
+    color: rgb(29 78 216);
+    transform: translateY(-1px);
+  }
+
+  :global(.dark .article-toc) {
+    border-color: rgba(255,255,255,0.1);
+    background: linear-gradient(180deg, rgba(30,41,59,0.96) 0%, rgba(15,23,42,0.96) 100%);
+  }
+
+  :global(.dark .article-toc__subtitle) {
+    color: rgb(148 163 184);
+  }
+
+  :global(.dark .article-toc__link) {
+    border-color: rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    color: rgb(241 245 249);
+  }
+
+  :global(.dark .article-toc__index) {
+    background: rgba(40,155,255,0.16);
+    color: rgb(143 208 255);
+  }
+
+  :global(.dark .article-toc__link:hover) {
+    background: rgba(40,155,255,0.12);
+    color: rgb(143 208 255);
+  }
+</style>
+
+<script>
+  function slugifyHeading(text: string) {
+    return text
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
+  }
+
+  function buildArticleToc() {
+    const content = document.querySelector('.post-content');
+    if (!content) return;
+
+    content.querySelector('.article-toc')?.remove();
+
+    const headings = [...content.querySelectorAll('h2, h3')].filter((heading) => heading.textContent?.trim());
+    if (headings.length === 0) return;
+
+    const usedIds = new Set<string>();
+
+    headings.forEach((heading) => {
+      const baseId = slugifyHeading(heading.textContent?.trim() ?? 'seccion') || 'seccion';
+      let finalId = baseId;
+      let count = 2;
+
+      while (usedIds.has(finalId) || document.getElementById(finalId)) {
+        finalId = `${baseId}-${count}`;
+        count += 1;
+      }
+
+      usedIds.add(finalId);
+      heading.id = finalId;
+    });
+
+    const toc = document.createElement('aside');
+    toc.className = 'article-toc';
+    toc.setAttribute('aria-label', 'Indice del articulo');
+
+    const header = document.createElement('div');
+    header.className = 'article-toc__header';
+
+    const title = document.createElement('p');
+    title.className = 'article-toc__title';
+    title.textContent = 'En este articulo';
+
+    const subtitle = document.createElement('p');
+    subtitle.className = 'article-toc__subtitle';
+    subtitle.textContent = 'Accede rapidamente a los apartados principales del texto.';
+
+    header.appendChild(title);
+    header.appendChild(subtitle);
+    toc.appendChild(header);
+
+    const list = document.createElement('div');
+    list.className = 'article-toc__list';
+
+    headings.forEach((heading, index) => {
+      const link = document.createElement('a');
+      link.className = 'article-toc__link';
+      link.href = `#${heading.id}`;
+
+      const badge = document.createElement('span');
+      badge.className = 'article-toc__index';
+      badge.textContent = String(index + 1).padStart(2, '0');
+
+      const label = document.createElement('span');
+      label.className = 'article-toc__label';
+      label.textContent = heading.textContent?.trim() ?? '';
+
+      link.appendChild(badge);
+      link.appendChild(label);
+      list.appendChild(link);
+    });
+
+    toc.appendChild(list);
+
+    const firstParagraph = content.querySelector('p');
+    if (firstParagraph?.parentNode) {
+      firstParagraph.parentNode.insertBefore(toc, firstParagraph.nextSibling);
+      return;
+    }
+
+    content.prepend(toc);
+  }
+
+  function initPostActions() {
+    document.querySelectorAll<HTMLButtonElement>('.img-action-btn').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.action;
+
+        if (action === 'cita') {
+          const citation = btn.dataset.citation ?? '';
+          navigator.clipboard.writeText(citation).then(() => showToast('✓ Cita copiada al portapapeles'));
+        }
+
+        if (action === 'compartir') {
+          const url = btn.dataset.url ?? window.location.href;
+          const title = btn.dataset.title ?? document.title;
+          if (navigator.share) {
+            navigator.share({ title, url }).catch(() => {});
+          } else {
+            navigator.clipboard.writeText(url).then(() => showToast('✓ Enlace del articulo copiado'));
+          }
+        }
+
+        if (action === 'modal') {
+          const modal = document.getElementById('img-modal') as HTMLDialogElement | null;
+          const modalImg = document.getElementById('modal-img') as HTMLImageElement | null;
+          const modalCaption = document.getElementById('modal-caption');
+          if (modal && modalImg) {
+            modalImg.src = btn.dataset.img ?? '';
+            modalImg.alt = btn.dataset.alt ?? '';
+            if (modalCaption) modalCaption.textContent = btn.dataset.alt ?? '';
+            modal.showModal();
+          }
+        }
+      });
+    });
+
+    // — Cerrar modal —
+    const modal = document.getElementById('img-modal') as HTMLDialogElement | null;
+    const closeBtn = document.getElementById('modal-close');
+
+    closeBtn?.addEventListener('click', () => modal?.close());
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') modal?.close();
+    });
+  }
+
+  function showToast(msg: string) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.remove('opacity-0', 'translate-y-4');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    setTimeout(() => {
+      toast.classList.add('opacity-0', 'translate-y-4');
+      toast.classList.remove('opacity-100', 'translate-y-0');
+    }, 2500);
+  }
+
+  initPostActions();
+  buildArticleToc();
+  document.addEventListener('astro:after-swap', initPostActions);
+  document.addEventListener('astro:after-swap', buildArticleToc);
+</script>

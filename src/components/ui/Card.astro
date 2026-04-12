@@ -1,0 +1,14 @@
+---
+interface Props {
+  as?: keyof HTMLElementTagNameMap;
+  class?: string;
+  padded?: boolean;
+}
+
+const { as = 'article', class: className = '', padded = true } = Astro.props;
+const Tag = as;
+---
+
+<Tag class={`surface-card ${padded ? 'p-6 sm:p-8' : ''} ${className}`}>
+  <slot />
+</Tag>

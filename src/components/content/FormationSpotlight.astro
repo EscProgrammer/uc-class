@@ -1,0 +1,26 @@
+---
+import Container from '@/components/shared/Container.astro';
+import Card from '@/components/ui/Card.astro';
+import SectionTitle from '@/components/ui/SectionTitle.astro';
+import { growthNeeds } from '@/data/content';
+---
+
+<section class="section-shell bg-white">
+  <Container>
+    <SectionTitle
+      eyebrow="Formación continua"
+      title="Necesidades formativas detectadas a partir del portafolio"
+      description="Documentar el proceso ayuda a identificar vacíos reales y convertirlos en metas de aprendizaje concretas."
+    />
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <div class="surface-card overflow-hidden p-0">
+        <img src="/images/learning-roadmap.svg" alt="Ruta visual de crecimiento académico y formación continua" class="w-full object-cover" loading="lazy" />
+      </div>
+
+      <div class="grid gap-4">
+        {growthNeeds.map((need) => <Card>{need}</Card>)}
+      </div>
+    </div>
+  </Container>
+</section>

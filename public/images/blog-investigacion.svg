@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#08111f" />
+  <circle cx="214" cy="144" r="108" fill="#FFD27A" fill-opacity="0.18" />
+  <rect x="88" y="88" width="1024" height="544" rx="34" fill="#0f172a" stroke="#1e293b" />
+  <text x="144" y="168" fill="#FCD34D" font-family="Arial, sans-serif" font-size="20" font-weight="700">Investigación académica</text>
+  <text x="144" y="246" fill="white" font-family="Arial, sans-serif" font-size="54" font-weight="700">Búsqueda, análisis</text>
+  <text x="144" y="314" fill="white" font-family="Arial, sans-serif" font-size="54" font-weight="700">y selección crítica</text>
+  <rect x="144" y="398" width="300" height="128" rx="28" fill="#1f2937" stroke="#f59e0b" />
+  <text x="182" y="452" fill="#FCD34D" font-family="Arial, sans-serif" font-size="18" font-weight="700">Paso 01</text>
+  <text x="182" y="492" fill="white" font-family="Arial, sans-serif" font-size="28" font-weight="700">Definir el foco</text>
+  <rect x="490" y="398" width="300" height="128" rx="28" fill="#11243d" stroke="#2563eb" />
+  <text x="528" y="452" fill="#8FD0FF" font-family="Arial, sans-serif" font-size="18" font-weight="700">Paso 02</text>
+  <text x="528" y="492" fill="white" font-family="Arial, sans-serif" font-size="28" font-weight="700">Curar las fuentes</text>
+</svg>

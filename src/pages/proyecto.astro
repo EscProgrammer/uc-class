@@ -1,0 +1,24 @@
+---
+import ProjectScope from '@/components/project/ProjectScope.astro';
+import LearningPlan from '@/components/project/LearningPlan.astro';
+import PageHero from '@/components/shared/PageHero.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Proyecto"
+  description="Definición del proyecto académico, relación con el área de estudio, autoeficacia cognitiva y emocional, objetivos y plan de actividades de aprendizaje."
+>
+  <PageHero
+    eyebrow="Definición del proyecto"
+    title="Un portafolio que convierte la autoeficacia en evidencia académica organizada"
+    description="Esta sección explica el tema central del sitio, su vínculo con el área de estudio y la forma en que el portafolio demuestra confianza, autorregulación y crecimiento reflexivo."
+    tags={[
+      { label: 'Autoeficacia cognitiva' },
+      { label: 'Autorregulación' },
+      { label: 'Aprendizaje planificado' },
+    ]}
+  />
+  <ProjectScope />
+  <LearningPlan />
+</BaseLayout>
